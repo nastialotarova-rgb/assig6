@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Put your first and last name here -->
+    <title>Anastasiia - Assignment 6</title>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background-color: #dbefff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        canvas {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        p {
+            margin-top: 20px;
+        }
+
+        a {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Where People Listen to Podcasts</h1>
+
+    <canvas id="podcastChart"></canvas>
+
+    <p>
+        Source:
+        <a href="https://www.edisonresearch.com/the-podcast-consumer-2017/" target="_blank">
+            Edison Research
+        </a>
+    </p>
+
+    <script>
+        // Arrays
+        let listenWhere = ["Home", "Work", "Commuting", "Other"];
+        let listenPercent = [51, 14, 25, 10];
+
+        // Create Chart
+        const ctx = document.getElementById('podcastChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: listenWhere,
+                datasets: [{
+                    data: listenPercent,
+                    backgroundColor: [
+                        '#4e79a7',
+                        '#f28e2b',
+                        '#59a14f',
+                        '#e15759'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    </script>
+
+</body>
+</html>
